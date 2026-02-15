@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automated Bird Species Recognition</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-gradient-to-r from-green-200 to-blue-200 min-h-screen">
+
+<!-- HEADER -->
+<div class="text-center p-10">
+    <h1 class="text-5xl font-bold text-gray-800">
+        🐦 Automated Bird Species Recognition System
+    </h1>
+    <p class="mt-4 text-xl text-gray-700">
+        AI Powered Web Application to Identify Bird Species from Images
+    </p>
+</div>
+
+<!-- UPLOAD BOX -->
+<div class="max-w-3xl mx-auto bg-white rounded-xl shadow-xl p-8 text-center">
+
+    <h2 class="text-2xl font-semibold mb-4">Upload Bird Image</h2>
+
+    <input type="file" id="imageUpload" class="mb-4">
+
+    <img id="preview" class="mx-auto mb-4 hidden w-72 rounded-lg shadow">
+
+    <button onclick="identifyBird()" 
+        class="bg-blue-500 text-white px-8 py-3 rounded-lg text-lg hover:bg-blue-600">
+        Identify Species
+    </button>
+
+    <div id="result" class="mt-6 text-xl font-semibold text-green-700"></div>
+
+</div>
+
+<!-- PROJECT INFO -->
+<div class="text-center mt-14 p-8 bg-white shadow-lg">
+    <h2 class="text-3xl font-bold mb-4">Project Details</h2>
+    <p class="text-lg">College: SEA College of Engineering & Technology</p>
+    <p class="text-lg">Department: Artificial Intelligence & Machine Learning</p>
+    <p class="text-lg">Students: Rayyan Ahmed N A (1SP23AI047), Sanjay N T (1SP23AI053)</p>
+    <p class="text-lg">Guide: Dr Lokesh A</p>
+</div>
+
+<!-- FOOTER -->
+<div class="text-center mt-10 mb-6 text-gray-700">
+    © 2026 Bird Species Recognition AI Project
+</div>
+
+<script>
+
+const upload = document.getElementById("imageUpload");
+const preview = document.getElementById("preview");
+const result = document.getElementById("result");
+
+upload.onchange = () => {
+    const file = upload.files[0];
+    if(file){
+        preview.src = URL.createObjectURL(file);
+        preview.classList.remove("hidden");
+    }
+}
+
+function identifyBird(){
+    result.innerHTML = "🤖 AI is analyzing the bird image...";
+    
+    setTimeout(() => {
+        result.innerHTML = 
+        "✅ Bird Identified Successfully! <br><br>Species: Sample Bird <br>Confidence: High";
+    },2000);
+}
+
+</script>
+
+</body>
+</html>
